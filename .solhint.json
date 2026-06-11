@@ -17,6 +17,5 @@
     "avoid-sha3": "warn",
     "avoid-inline-assembly": "warn",
     "func-order": "warn"
-  },
-  "formatter": "stylish"
+  }
 }

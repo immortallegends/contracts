@@ -5,8 +5,11 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "format": "prettier --write \"README.md CONTRACT_INTEGRATION.md\"",
-    "lint:solidity": "solhint \"**/*.sol\"",
+    "format": "prettier --write .",
+    "lint:prettier": "prettier --check .",
+    "lint:solidity": "sh -c 'files=$(find . -path ./node_modules -prune -o -name \"*.sol\" -print | head -n 1); if [ -z \"$files\" ]; then echo \"No Solidity files to lint.\"; else solhint \"**/*.sol\"; fi'",
+    "lint": "pnpm run lint:prettier && pnpm run lint:solidity",
+    "fix": "pnpm run format && solhint --fix \"**/*.sol\" || true",
     "validate-branch-name": "validate-branch-name --regexp \"^(main|develop)$|^(feature|fix|chore|docs|refactor|hotfix)/.+$\"",
     "prepare": "husky install"
   },

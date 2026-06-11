@@ -27,7 +27,7 @@ cd contracts
 3. Install dependencies:
 
 ```bash
-npm install
+pnpm install
 ```
 
 4. Keep your local `main` branch up to date with the upstream repository:
@@ -93,43 +93,54 @@ Keeping the repository formatted and linted is required before committing or ope
 
 ### Prettier Formatting
 
-This repository uses Prettier for Markdown and configuration files.
+This repository uses Prettier for repository files.
 
 Run:
 
 ```bash
-npm run format
+pnpm run format
 ```
 
-This will format:
+This command writes formatting fixes to supported files across the repository.
 
-- `README.md`
-- `CONTRACT_INTEGRATION.md`
-
-If you add new files, run Prettier on those files as well.
+If you add new files, run the same command to format them as well.
 
 ### Solidity Linting
 
 This repository includes a Solidity linter configuration using Solhint.
 
-Run the Solidity linter before committing:
+Run the full lint workflow before committing:
 
 ```bash
-npm run lint:solidity
+pnpm run lint
 ```
 
-If you add or modify `.sol` files, you must ensure they pass the linter.
+This performs a Prettier formatting check across the repository and runs Solhint on Solidity files. If you only want to run the Solidity linter, use:
+
+```bash
+pnpm run lint:solidity
+```
+
+If you add or modify `.sol` files, make sure they pass the linter.
 
 ### Manual Check Before Commit
 
-Before committing, run:
+Before committing, run formatting and linting checks:
 
 ```bash
-npm run format
-npm run lint:solidity
+pnpm run format
+pnpm run lint
 ```
 
 If you have added or updated any tests, run them as well.
+
+### Push Validation
+
+A Husky pre-push hook is enabled and will run:
+
+- `pnpm run lint:solidity`
+
+This ensures Solidity files are validated before a push.
 
 ## Commit Guidelines
 
@@ -186,10 +197,11 @@ When submitting a pull request:
 
 ## Common Scripts
 
-| Script        | Command                 | Purpose                                               |
-| ------------- | ----------------------- | ----------------------------------------------------- |
-| Format files  | `npm run format`        | Format repository Markdown/config files with Prettier |
-| Solidity lint | `npm run lint:solidity` | Run Solhint over Solidity files                       |
+| Script                  | Command                  | Purpose                                               |
+| ----------------------- | ------------------------ | ----------------------------------------------------- |
+| Format files            | `pnpm run format`        | Format repository Markdown/config files with Prettier |
+| Fix (format + solidity) | `pnpm run fix`           | Run Prettier and `solhint --fix` to auto-fix files    |
+| Solidity lint           | `pnpm run lint:solidity` | Run Solhint over Solidity files                       |
 
 ## Notes
 
