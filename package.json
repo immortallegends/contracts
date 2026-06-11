@@ -1,0 +1,36 @@
+{
+  "name": "contracts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "format": "prettier --write \"README.md CONTRACT_INTEGRATION.md\"",
+    "lint:solidity": "solhint \"**/*.sol\"",
+    "validate-branch-name": "validate-branch-name --regexp \"^(main|develop)$|^(feature|fix|chore|docs|refactor|hotfix)/.+$\"",
+    "prepare": "husky install"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/immortallegends/contracts.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/immortallegends/contracts/issues"
+  },
+  "homepage": "https://github.com/immortallegends/contracts#readme",
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.0.7",
+    "prettier": "^3.8.4",
+    "solhint": "^6.2.1",
+    "validate-branch-name": "^1.3.2"
+  },
+  "validate-branch-name": {
+    "pattern": "^(main|develop)$|^(feature|fix|chore|docs|refactor|hotfix)/.+$",
+    "errorMsg": "Branch name must follow the pattern: main, develop, feature/<topic>, fix/<topic>, chore/<topic>, docs/<topic>, refactor/<topic>, or hotfix/<topic>."
+  }
+}

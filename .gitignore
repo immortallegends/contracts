@@ -415,6 +415,11 @@ FodyWeavers.xsd
 !.vscode/extensions.json
 !.vscode/*.code-snippets
 
+# Ignore lock files, as they can cause merge conflicts and are not necessary to be checked in for libraries. If you are building an application, you may want to check in your lock files to ensure consistent installs across environments.
+package-lock.json
+yarn.lock
+node_modules/
+
 # Local History for Visual Studio Code
 .history/
 
